@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My EVE 🤍</title>
+    <!-- Google Fonts for Luxury Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti Library for the Grand Finale -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- Background Ambient Glows & Hearts Container -->
+    <div class="ambient-background">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="floating-hearts" id="hearts-container"></div>
+    </div>
+
+    <!-- Music Player Controller (Hidden initially, appears after unlock) -->
+    <div class="global-music-control" id="music-control">
+        <button id="music-toggle-btn" class="music-btn">
+            <span class="music-icon">🎵</span> <span class="music-text">Play Music</span>
+        </button>
+        <audio id="bg-music" loop>
+            <source src="music/mesa.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- SCREEN 1: UNLOCK SCREEN -->
+    <section class="screen active" id="screen-unlock">
+        <div class="glass-card unlock-card">
+            <p class="subtitle-fade">For one special person 🤍</p>
+            <h1 class="luxury-title">Unlock Your Gift</h1>
+            <p class="question-text">What do you always call me?</p>
+            
+            <div class="input-wrapper">
+                <input type="text" id="unlock-input" placeholder="Type answer here..." autocomplete="off">
+                <span class="input-underline"></span>
+            </div>
+            
+            <button class="luxury-btn" id="unlock-submit-btn">Enter</button>
+            <p class="error-message" id="unlock-error">Try again ❤️</p>
+        </div>
+    </section>
+
+    <!-- SCREEN 2: LOADING SCREEN -->
+    <section class="screen" id="screen-loading">
+        <div class="loading-container">
+            <div class="premium-spinner">
+                <div class="spinner-inner"></div>
+            </div>
+            <p class="loading-text">Preparing your surprise...</p>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: WELCOME SCREEN -->
+    <section class="screen" id="screen-welcome">
+        <div class="glass-card text-center fade-in-up">
+            <!-- تم التعديل هنا لـ 22nd -->
+            <h1 class="luxury-title large">Happy 22nd Birthday <br><span class="highlight">Malouka 🤍</span></h1>
+            <p class="sweet-quote">"To the girl who brought green fields back to my barren earth."</p>
+            <button class="luxury-btn" id="btn-open-welcome">Open Your Letter</button>
+        </div>
+    </section>
+
+    <!-- SCREEN 4: LETTER & ENVELOPE SCREEN -->
+    <section class="screen" id="screen-envelope">
+        <div class="envelope-wrapper">
+            <div class="envelope" id="interactive-envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="letter">
+                    <div class="letter-content">
+                        <h3>My EVE,</h3>
+                        <p>Your presence by my side makes my heart feel alive. Before you came, I was living in a silent and cold world, running in circles and collecting debris day after day, as if I were just a machine operating without a purpose. But when you appeared, everything in my universe changed.</p>
+                        <p>Your presence in my life is just like that magical moment when you found that tiny green plant amidst the barren wasteland of Earth. That simple plant, which carried the secret of life and brought back hope and green fields to an entire planet thought to be dead; that is exactly what your presence did to my heart.</p>
+                        <p>With just a single touch from you, and by simply holding your hand, life started beating again in my rusty gears. You were the “directive” and the purpose that made my heart beat with love and life all over again.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="luxury-btn secondary-btn" id="btn-envelope-next" style="display: none; margin-top: 2rem;">Continue the Journey ✨</button>
+            <p class="tap-hint" id="envelope-hint">Tap the letter to open 🤍</p>
+        </div>
+    </section>
+
+    <!-- SCREEN 5: MAIN CONTENT DASHBOARD (Gallery, Reasons, Timeline, Mini Messages) -->
+    <section class="screen" id="screen-dashboard">
+        <div class="dashboard-container">
+            
+            <!-- Section Header -->
+            <header class="dashboard-header">
+                <!-- تم التعديل هنا لـ 22nd -->
+                <span class="top-tag">Happy 22nd, My EVE</span>
+                <h2 class="section-title">Your Birthday Galaxy</h2>
+            </header>
+
+            <!-- PHOTO GALLERY SECTION -->
+            <div class="dashboard-section">
+                <h3 class="subsection-title">🤍 Our Captured Moments</h3>
+                <!-- تم التعديل لـ 10 صور -->
+                <p class="section-desc">Ten frames of your beautiful smile. Click to expand.</p>
+                <div class="gallery-grid" id="photo-gallery">
+                    <!-- Images dynamically generated from photo01 to photo10 -->
+                </div>
+            </div>
+
+            <!-- 22 REASONS SECTION -->
+            <div class="dashboard-section">
+                <!-- تم التعديل لـ 22 سببًا -->
+                <h3 class="subsection-title">🌸 22 Reasons Why I Love You</h3>
+                <p class="section-desc">Click on each golden card to reveal a piece of my heart.</p>
+                <div class="reasons-grid" id="reasons-container">
+                    <!-- 22 reasons dynamically loaded here via JS -->
+                </div>
+            </div>
+
+            <!-- TIMELINE SECTION -->
+            <div class="dashboard-section">
+                <h3 class="subsection-title">⏳ Our Story's Timeline</h3>
+                <div class="timeline" id="timeline-container">
+                    <!-- Timeline events loaded here via JS -->
+                </div>
+            </div>
+
+            <!-- MINI MESSAGES SECTION -->
+            <div class="dashboard-section">
+                <h3 class="subsection-title">💌 Whisper Cards</h3>
+                <p class="section-desc">Swipe or tap to read tiny thoughts I think of every day.</p>
+                <div class="mini-messages-slider" id="mini-messages-container">
+                    <!-- Mini letters here -->
+                </div>
+            </div>
+
+            <!-- CTA TO FINAL SCREEN -->
+            <div class="final-cta-wrapper">
+                <button class="luxury-btn mega-btn" id="btn-go-to-final">Open One Last Gift 🎁</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SCREEN 6: THE GRAND FINALE -->
+    <section class="screen" id="screen-finale">
+        <div class="glass-card text-center scale-up-final">
+            <!-- تم التعديل هنا لـ 22nd -->
+            <h1 class="luxury-title giant">Happy 22nd Birthday <br><span class="highlight">My EVE 🤍</span></h1>
+            <div class="infinite-heart">❤️</div>
+            <p class="forever-text">I Love You Forever.</p>
+            <p class="signature">Yours, Matmoty</p>
+        </div>
+    </section>
+
+    <!-- Lightbox for viewing photos in full screen -->
+    <div class="lightbox" id="gallery-lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
